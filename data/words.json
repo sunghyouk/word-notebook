@@ -1,0 +1,44 @@
+[
+  {
+    "examples": [],
+    "id": "w-0001",
+    "language": "영어",
+    "meanings": [
+      "의사"
+    ],
+    "rating": 0,
+    "strongCode": "",
+    "tags": [
+      "확실"
+    ],
+    "transliteration": "닥터",
+    "updatedAt": "2026-12-30",
+    "word": "doctor"
+  },
+  {
+    "examples": [
+      {
+        "source": "CCC",
+        "text": "don't arbitrary"
+      },
+      {
+        "source": "CCC-2",
+        "text": "be arbitrary"
+      }
+    ],
+    "id": "w-0003",
+    "language": "영어",
+    "meanings": [
+      "임의의",
+      "수의의"
+    ],
+    "rating": 5,
+    "strongCode": "E0000",
+    "tags": [
+      "확실"
+    ],
+    "transliteration": "a-b-t-r-r",
+    "updatedAt": "2026-12-31",
+    "word": "arbitrary"
+  }
+]
