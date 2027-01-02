@@ -198,6 +198,7 @@
         <h1 class="site-title">성경 연구 아카이브</h1>
         <span class="site-subtitle">Tree + Links</span>
         <a class="nav-link" href="./index.html">단어 노트 →</a>
+        <a class="nav-link" id="btn-open-sheet" href="./sheet.html">시트 보기 →</a>
       </div>
       <div class="header-right">
         <button type="button" class="btn-ghost" id="btn-expand">전체 펼치기</button>
@@ -408,9 +409,11 @@
       const container = document.getElementById("detail-container");
       const note = getNote(state.selectedId) || state.notes[0];
       if (!note) {
-        container.innerHTML = '<div class="empty-state">노트가 없습니다.</div>';
+       container.innerHTML = '<div class="empty-state">노트가 없습니다.</div>';
         return;
       }
+      const sheetLink = document.getElementById("btn-open-sheet");
+if (sheetLink) sheetLink.href = `./sheet.html?id=${encodeURIComponent(note.id)}`;
 
       const tagsHtml = (note.tags || []).map(t => `<span class="badge badge-tag">${escapeHtml(t)}</span>`).join("");
       const linksHtml = (note.links || []).length
