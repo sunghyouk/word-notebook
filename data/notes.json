@@ -1,0 +1,181 @@
+[
+  {
+    "body": "1. 성경 신학적 관점\n\n2. 역사 신학적 관점\n\n3. 조직 신학적 관점",
+    "id": "bible",
+    "level": "bible",
+    "links": [],
+    "parentId": null,
+    "range": "",
+    "tags": [],
+    "title": "성경"
+  },
+  {
+    "body": "",
+    "id": "ot",
+    "level": "testament",
+    "links": [],
+    "parentId": "bible",
+    "range": "",
+    "tags": [],
+    "title": "구약"
+  },
+  {
+    "body": "",
+    "id": "cat-ot-history",
+    "level": "category",
+    "links": [],
+    "parentId": "ot",
+    "range": "",
+    "tags": [],
+    "title": "역사서"
+  },
+  {
+    "body": "",
+    "id": "book-2sa",
+    "level": "book",
+    "links": [],
+    "parentId": "cat-ot-history",
+    "range": "",
+    "tags": [],
+    "title": "사무엘하"
+  },
+  {
+    "body": "다윗에게는 압살롬이라는 아들과 암논이라는 아들이 있었고, 압살롬에게는 다말이라는 아름다운 누이동생이 있었는데 암논이 다말을 사랑하였다.",
+    "id": "2sa-13-1",
+    "level": "passage",
+    "links": [
+      {
+        "target": "H157",
+        "type": "word"
+      },
+      {
+        "locator": "13:1",
+        "target": "src-anderson-2001",
+        "type": "source"
+      },
+      {
+        "target": "concept-love-desire",
+        "type": "concept"
+      }
+    ],
+    "parentId": "book-2sa",
+    "range": "13:1",
+    "tags": [
+      "확실"
+    ],
+    "title": "사무엘하 13:1"
+  },
+  {
+    "body": "사랑한다는 말이 행동을 정당화하지 못합니다. 나는 내 감정과 욕구를 사랑이라는 이름으로 포장하고 있지는 않습니까?",
+    "id": "2sa-13-1-pa",
+    "level": "pa_idea",
+    "links": [],
+    "parentId": "2sa-13-1",
+    "range": "",
+    "tags": [
+      "묵상"
+    ],
+    "title": "P&A Idea"
+  },
+  {
+    "body": "",
+    "id": "cat-ot-prophets",
+    "level": "category",
+    "links": [],
+    "parentId": "ot",
+    "range": "",
+    "tags": [],
+    "title": "예언서"
+  },
+  {
+    "body": "",
+    "id": "book-isa",
+    "level": "book",
+    "links": [],
+    "parentId": "cat-ot-prophets",
+    "range": "",
+    "tags": [],
+    "title": "이사야"
+  },
+  {
+    "body": "이사야 56–66장 묶음 메모를 적는 자리입니다.",
+    "id": "isa-third",
+    "level": "section",
+    "links": [],
+    "parentId": "book-isa",
+    "range": "56-66",
+    "tags": [
+      "확인요망"
+    ],
+    "title": "제3이사야"
+  },
+  {
+    "body": "",
+    "id": "nt",
+    "level": "testament",
+    "links": [],
+    "parentId": "bible",
+    "range": "",
+    "tags": [],
+    "title": "신약"
+  },
+  {
+    "body": "",
+    "id": "cat-nt-paul",
+    "level": "category",
+    "links": [],
+    "parentId": "nt",
+    "range": "",
+    "tags": [],
+    "title": "바울서신"
+  },
+  {
+    "body": "",
+    "id": "book-rom",
+    "level": "book",
+    "links": [],
+    "parentId": "cat-nt-paul",
+    "range": "",
+    "tags": [],
+    "title": "로마서"
+  },
+  {
+    "body": "특정 장절에 넣기 애매한 책 전체 배경, 수신자, 구조 메모를 적는 자리입니다.",
+    "id": "rom-intro",
+    "level": "book_intro",
+    "links": [],
+    "parentId": "book-rom",
+    "range": "",
+    "tags": [
+      "잠정"
+    ],
+    "title": "로마서 서론 및 역사적 배경"
+  },
+  {
+    "body": "그러므로 이제 그리스도 예수 안에 있는 자에게는 결코 정죄함이 없나니",
+    "id": "rom-8-1",
+    "level": "passage",
+    "links": [
+      {
+        "target": "G2631",
+        "type": "word"
+      },
+      {
+        "locator": "8:1",
+        "target": "src-calvin-rom",
+        "type": "source"
+      },
+      {
+        "target": "concept-justification",
+        "type": "concept"
+      }
+    ],
+    "parentId": "book-rom",
+    "range": "8:1",
+    "tags": [
+      "확실",
+      "핵심"
+    ],
+    "title": "로마서 8:1"
+  }
+]

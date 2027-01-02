@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>성경 연구 아카이브</title>
+  <style>
+    :root {
+      --bg-page: #ffffff;
+      --bg-subtle: #f8f9fa;
+      --bg-selected: #f1f3f5;
+      --bg-hover: #f4f5f7;
+      --bg-pa: #fefce8;
+      --border-pa: #eab308;
+      --border-light: #e5e7eb;
+      --border-strong: #d1d5db;
+
+      --text-primary: #111827;
+      --text-secondary: #4b5563;
+      --text-muted: #6b7280;
+
+      --dot-bible: #111827;
+      --dot-category: #4b5563;
+      --dot-book: #1d4ed8;
+      --dot-intro: #6d28d9;
+      --dot-section: #0f766e;
+      --dot-passage: #991b1b;
+      --dot-pa: #ca8a04;
+
+      --font-serif: Georgia, "Times New Roman", "Apple SD Gothic Neo", "Noto Serif KR", serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --radius: 4px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%;
+      background: var(--bg-page);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .app-shell { display: flex; flex-direction: column; min-height: 100vh; }
+
+    .top-header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(4px);
+      border-bottom: 1px solid var(--border-light);
+      padding: 12px 24px;
+      display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: space-between; gap: 12px;
+    }
+
+    .header-left, .header-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .site-title { font-family: var(--font-serif); font-size: 1.2rem; font-weight: 700; letter-spacing: -0.02em; }
+    .site-subtitle { font-size: 0.78rem; color: var(--text-muted); }
+
+    .nav-link, .btn-ghost {
+      border: 1px solid var(--border-light);
+      background: var(--bg-page);
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      padding: 5px 10px;
+      border-radius: var(--radius);
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .nav-link:hover, .btn-ghost:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+      background: var(--bg-subtle);
+    }
+
+    .search-input {
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 5px 10px;
+      font-size: 0.8rem;
+      width: 220px;
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(300px, 38%) 1fr;
+      flex: 1;
+      min-height: calc(100vh - 60px);
+    }
+
+    .tree-panel {
+      border-right: 1px solid var(--border-light);
+      padding: 18px 14px 40px 20px;
+      overflow-y: auto;
+    }
+    .panel-caption {
+      font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--text-muted); margin-bottom: 10px; padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-light);
+      display: flex; justify-content: space-between;
+    }
+
+    .tree-root, .tree-children { list-style: none; }
+    .tree-children { margin-left: 14px; padding-left: 10px; border-left: 1px solid var(--border-light); }
+    .tree-children.collapsed { display: none; }
+
+    .tree-row {
+      display: flex; align-items: flex-start; gap: 6px;
+      padding: 5px 8px; margin: 2px 0; border-radius: var(--radius); cursor: pointer;
+    }
+    .tree-row:hover { background: var(--bg-hover); }
+    .tree-row.selected { background: var(--bg-selected); font-weight: 600; }
+
+    .tree-toggle {
+      width: 16px; height: 20px; flex-shrink: 0;
+      border: none; background: transparent; color: var(--text-muted);
+      cursor: pointer; font-size: 0.65rem; padding: 0;
+    }
+    .tree-toggle.leaf { visibility: hidden; pointer-events: none; }
+
+    .dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; margin-top: 7px; }
+    .dot-bible, .dot-testament { background: var(--dot-bible); }
+    .dot-category { background: var(--dot-category); }
+    .dot-book { background: var(--dot-book); }
+    .dot-book_intro { background: var(--dot-intro); }
+    .dot-section { background: var(--dot-section); }
+    .dot-passage { background: var(--dot-passage); }
+    .dot-pa_idea { background: var(--dot-pa); }
+
+    .node-label { font-size: 0.87rem; word-break: keep-all; }
+    .node-range { font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); margin-left: 4px; }
+
+    .detail-panel { padding: 32px 48px 64px; overflow-y: auto; }
+    .detail-inner { max-width: 740px; margin: 0 auto; }
+
+    .breadcrumb {
+      font-size: 0.78rem; color: var(--text-muted);
+      margin-bottom: 18px; padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .detail-title { font-family: var(--font-serif); font-size: 1.85rem; font-weight: 700; margin-bottom: 10px; }
+
+    .meta-line { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 20px; }
+    .badge {
+      font-size: 0.72rem; padding: 2px 7px;
+      border: 1px solid var(--border-light);
+      border-radius: 3px; background: var(--bg-subtle); color: var(--text-secondary);
+      font-family: var(--font-mono);
+    }
+    .badge-tag { font-family: var(--font-sans); }
+
+    .body-box {
+      font-family: var(--font-serif); font-size: 1.02rem; line-height: 1.8;
+      margin-bottom: 26px; white-space: pre-line;
+    }
+    .body-box.pa {
+      background: var(--bg-pa);
+      border-left: 3px solid var(--border-pa);
+      padding: 14px 18px;
+      border-radius: var(--radius);
+    }
+
+    .section { margin-top: 28px; }
+    .section-heading {
+      font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--text-muted); margin-bottom: 10px; padding-bottom: 4px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .link-card {
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      margin-bottom: 8px;
+      background: var(--bg-subtle);
+    }
+    .link-card.clickable { cursor: pointer; background: var(--bg-page); }
+    .link-card.clickable:hover { background: var(--bg-hover); }
+    .link-kind { font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted); margin-bottom: 2px; }
+    .link-title { font-weight: 600; font-size: 0.92rem; }
+    .link-desc { font-size: 0.84rem; color: var(--text-secondary); margin-top: 2px; }
+    .empty-state { color: var(--text-muted); font-size: 0.86rem; padding: 8px 0; }
+
+    @media (max-width: 820px) {
+      .workspace { grid-template-columns: 1fr; }
+      .tree-panel { border-right: none; border-bottom: 1px solid var(--border-light); max-height: 44vh; }
+      .detail-panel { padding: 24px 20px 48px; }
+      .search-input { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-header">
+      <div class="header-left">
+        <h1 class="site-title">성경 연구 아카이브</h1>
+        <span class="site-subtitle">Tree + Links</span>
+        <a class="nav-link" href="./index.html">단어 노트 →</a>
+      </div>
+      <div class="header-right">
+        <button type="button" class="btn-ghost" id="btn-expand">전체 펼치기</button>
+        <button type="button" class="btn-ghost" id="btn-collapse">전체 접기</button>
+        <input type="search" id="search-input" class="search-input" placeholder="제목, 본문, 범위, 태그 검색...">
+      </div>
+    </header>
+
+    <main class="workspace">
+      <aside class="tree-panel">
+        <div class="panel-caption">
+          <span>Hierarchy (notes.json)</span>
+          <span id="node-count">0 nodes</span>
+        </div>
+        <div id="tree-container"></div>
+      </aside>
+
+      <section class="detail-panel">
+        <div class="detail-inner" id="detail-container">
+          <div class="empty-state">데이터를 불러오는 중입니다...</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const LEVEL_LABEL = {
+      bible: "성경",
+      testament: "구/신약",
+      category: "분류",
+      book: "성경 권",
+      book_intro: "서론/배경",
+      section: "장 묶음",
+      passage: "본문 절",
+      pa_idea: "P&A Idea",
+      excerpt: "발췌/메모"
+    };
+
+    const state = {
+      notes: [],
+      words: [],
+      sources: [],
+      concepts: [],
+      selectedId: "2sa-13-1",
+      expandedIds: new Set(["bible", "ot", "nt", "cat-ot-history", "cat-ot-prophets", "cat-nt-paul", "book-2sa", "book-isa", "book-rom", "2sa-13-1"]),
+      query: ""
+    };
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function getNote(id) {
+      return state.notes.find(n => n.id === id) || null;
+    }
+
+    function getChildren(parentId) {
+      return state.notes.filter(n => n.parentId === parentId);
+    }
+
+    function getBreadcrumb(note) {
+      const parts = [];
+      let cur = note;
+      while (cur) {
+        parts.unshift(cur.title);
+        cur = cur.parentId ? getNote(cur.parentId) : null;
+      }
+      return parts.join(" › ");
+    }
+
+    function matchesQuery(note, q) {
+      if (!q) return true;
+      const hay = [note.id, note.level, note.title, note.range, note.body, ...(note.tags || [])]
+        .join(" ")
+        .toLowerCase();
+      return hay.includes(q);
+    }
+
+    function hasMatchingDescendant(note, q) {
+      if (!q) return true;
+      if (matchesQuery(note, q)) return true;
+      return getChildren(note.id).some(c => hasMatchingDescendant(c, q));
+    }
+
+    function buildTreeElement(note, q) {
+      const children = getChildren(note.id).filter(c => hasMatchingDescendant(c, q));
+      const hasChildren = children.length > 0;
+      const isExpanded = q ? true : state.expandedIds.has(note.id);
+
+      const li = document.createElement("li");
+      const row = document.createElement("div");
+      row.className = `tree-row${note.id === state.selectedId ? " selected" : ""}`;
+
+      const toggle = document.createElement("button");
+      toggle.type = "button";
+      toggle.className = `tree-toggle${hasChildren ? "" : " leaf"}`;
+      toggle.textContent = isExpanded ? "▾" : "▸";
+      toggle.addEventListener("click", e => {
+        e.stopPropagation();
+        if (state.expandedIds.has(note.id)) state.expandedIds.delete(note.id);
+        else state.expandedIds.add(note.id);
+        renderTree();
+      });
+
+      const dot = document.createElement("span");
+      dot.className = `dot dot-${escapeHtml(note.level)}`;
+
+      const label = document.createElement("span");
+      label.className = "node-label";
+      label.innerHTML = `${escapeHtml(note.title)}${note.range ? `<span class="node-range">[${escapeHtml(note.range)}]</span>` : ""}`;
+
+      row.append(toggle, dot, label);
+      row.addEventListener("click", () => {
+        state.selectedId = note.id;
+        renderTree();
+        renderDetail();
+      });
+      li.appendChild(row);
+
+      if (hasChildren) {
+        const ul = document.createElement("ul");
+        ul.className = `tree-children${isExpanded ? "" : " collapsed"}`;
+        for (const child of children) {
+          ul.appendChild(buildTreeElement(child, q));
+        }
+        li.appendChild(ul);
+      }
+      return li;
+    }
+
+    function renderTree() {
+      const container = document.getElementById("tree-container");
+      const q = state.query.trim().toLowerCase();
+      document.getElementById("node-count").textContent = `${state.notes.length} nodes`;
+
+      const roots = state.notes.filter(n => !n.parentId || !getNote(n.parentId))
+        .filter(n => hasMatchingDescendant(n, q));
+
+      if (roots.length === 0) {
+        container.innerHTML = '<div class="empty-state">검색 결과가 없습니다.</div>';
+        return;
+      }
+
+      const ul = document.createElement("ul");
+      ul.className = "tree-root";
+      for (const r of roots) ul.appendChild(buildTreeElement(r, q));
+      container.innerHTML = "";
+      container.appendChild(ul);
+    }
+
+    function renderLinkCard(link) {
+      if (link.type === "word") {
+        const found = state.words.find(w => w.strongCode === link.target || w.id === link.target);
+        if (found) {
+          const first = (found.meanings || []).join(" / ");
+          return `
+            <div class="link-card">
+              <div class="link-kind">WORD · ${escapeHtml(link.target)} (${escapeHtml(found.language)})</div>
+              <div class="link-title" dir="${found.language === "히브리어" ? "rtl" : "auto"}">${escapeHtml(found.word)}</div>
+              <div class="link-desc">${escapeHtml(first)}</div>
+            </div>`;
+        }
+        return `
+          <div class="link-card">
+            <div class="link-kind">WORD · ${escapeHtml(link.target)}</div>
+            <div class="link-desc">단어장(words.json)에 아직 없는 코드입니다. 나중에 vocab으로 <code>${escapeHtml(link.target)}</code>을 추가하면 자동 연결됩니다.</div>
+          </div>`;
+      }
+
+      if (link.type === "source") {
+        const src = state.sources.find(s => s.id === link.target);
+        const loc = link.locator ? ` · ${escapeHtml(link.locator)}` : "";
+        if (src) {
+          const pub = [src.publisher, src.year].filter(Boolean).join(", ");
+          return `
+            <div class="link-card">
+              <div class="link-kind">SOURCE · ${escapeHtml(src.category)}${loc}</div>
+              <div class="link-title">${escapeHtml(src.author)} — 『${escapeHtml(src.title)}』</div>
+              ${pub ? `<div class="link-desc">${escapeHtml(pub)}</div>` : ""}
+            </div>`;
+        }
+      }
+
+      if (link.type === "concept") {
+        const c = state.concepts.find(x => x.id === link.target);
+        if (c) {
+          return `
+            <div class="link-card">
+              <div class="link-kind">CONCEPT · ${escapeHtml(c.id)}</div>
+              <div class="link-title">${escapeHtml(c.title)}</div>
+              <div class="link-desc">${escapeHtml(c.summary)}</div>
+            </div>`;
+        }
+      }
+
+      return `
+        <div class="link-card">
+          <div class="link-kind">${escapeHtml((link.type || "LINK").toUpperCase())}</div>
+          <div class="link-title">${escapeHtml(link.target)}</div>
+        </div>`;
+    }
+
+    function renderDetail() {
+      const container = document.getElementById("detail-container");
+      const note = getNote(state.selectedId) || state.notes[0];
+      if (!note) {
+        container.innerHTML = '<div class="empty-state">노트가 없습니다.</div>';
+        return;
+      }
+
+      const tagsHtml = (note.tags || []).map(t => `<span class="badge badge-tag">${escapeHtml(t)}</span>`).join("");
+      const linksHtml = (note.links || []).length
+        ? note.links.map(renderLinkCard).join("")
+        : '<div class="empty-state">연결된 항목이 없습니다.</div>';
+
+      const children = getChildren(note.id);
+      const childrenHtml = children.length
+        ? children.map(c => `
+            <div class="link-card clickable" data-jump="${escapeHtml(c.id)}">
+              <div class="link-kind">${escapeHtml(LEVEL_LABEL[c.level] || c.level)}</div>
+              <div class="link-title">${escapeHtml(c.title)}${c.range ? ` [${escapeHtml(c.range)}]` : ""}</div>
+            </div>`).join("")
+        : '<div class="empty-state">하위 메모가 없습니다.</div>';
+
+      container.innerHTML = `
+        <div class="breadcrumb">${escapeHtml(getBreadcrumb(note))}</div>
+        <h1 class="detail-title">${escapeHtml(note.title)}</h1>
+        <div class="meta-line">
+          <span class="badge">${escapeHtml(LEVEL_LABEL[note.level] || note.level)}</span>
+          ${note.range ? `<span class="badge">범위: ${escapeHtml(note.range)}</span>` : ""}
+          <span class="badge">ID: ${escapeHtml(note.id)}</span>
+          ${tagsHtml}
+        </div>
+        ${note.body ? `<div class="body-box${note.level === "pa_idea" ? " pa" : ""}">${escapeHtml(note.body)}</div>` : ""}
+
+        <div class="section">
+          <h2 class="section-heading">연결된 단어 · 서적 · 개념 (links)</h2>
+          ${linksHtml}
+        </div>
+
+        <div class="section">
+          <h2 class="section-heading">하위 노드 (${children.length})</h2>
+          ${childrenHtml}
+        </div>
+      `;
+
+      container.querySelectorAll("[data-jump]").forEach(el => {
+        el.addEventListener("click", () => {
+          state.selectedId = el.dataset.jump;
+          state.expandedIds.add(note.id);
+          renderTree();
+          renderDetail();
+        });
+      });
+    }
+
+    async function loadJson(path) {
+      const res = await fetch(path);
+      if (!res.ok) return [];
+      const data = await res.json();
+      return Array.isArray(data) ? data : [];
+    }
+
+    async function init() {
+      document.getElementById("btn-expand").addEventListener("click", () => {
+        state.expandedIds = new Set(state.notes.map(n => n.id));
+        renderTree();
+      });
+      document.getElementById("btn-collapse").addEventListener("click", () => {
+        state.expandedIds = new Set(["bible"]);
+        renderTree();
+      });
+      document.getElementById("search-input").addEventListener("input", e => {
+        state.query = e.target.value;
+        renderTree();
+      });
+
+      try {
+        const [notes, words, sources, concepts] = await Promise.all([
+          loadJson("../data/notes.json"),
+          loadJson("../data/words.json"),
+          loadJson("../data/sources.json"),
+          loadJson("../data/concepts.json")
+        ]);
+        state.notes = notes;
+        state.words = words;
+        state.sources = sources;
+        state.concepts = concepts;
+        if (!getNote(state.selectedId) && notes.length) state.selectedId = notes[0].id;
+        renderTree();
+        renderDetail();
+      } catch (err) {
+        document.getElementById("detail-container").innerHTML = `
+          <div class="empty-state">
+            JSON 파일을 불러오지 못했습니다.<br>
+            <code>word-notebook</code> 폴더에서 <code>python3 -m http.server 8000</code>을 실행한 뒤<br>
+            <code>http://localhost:8000/web/archive.html</code>을 열어 주세요.
+          </div>`;
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", init);
+  </script>
+</body>
+</html>

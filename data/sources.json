@@ -1,0 +1,34 @@
+[
+  {
+    "id": "src-kim-2009",
+    "category": "주석",
+    "author": "김지찬",
+    "title": "거룩하신 여호와 앞에 누가 서리요",
+    "publisher": "생명의말씀사",
+    "year": 2009
+  },
+  {
+    "id": "src-anderson-2001",
+    "category": "주석",
+    "author": "A.A. 앤더슨",
+    "title": "사무엘하 (WBC 주석)",
+    "publisher": "솔로몬",
+    "year": 2001
+  },
+  {
+    "id": "src-calvin-rom",
+    "category": "주석",
+    "author": "John Calvin",
+    "title": "Commentary on Romans",
+    "publisher": "",
+    "year": null
+  },
+  {
+    "id": "src-book-template",
+    "category": "신학/인문학",
+    "author": "저자명 입력",
+    "title": "읽고 있는 책 제목 입력",
+    "publisher": "",
+    "year": null
+  }
+]
