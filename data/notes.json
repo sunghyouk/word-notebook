@@ -40,32 +40,6 @@
     "title": "사무엘하"
   },
   {
-    "body": "다윗에게는 압살롬이라는 아들과 암논이라는 아들이 있었고, 압살롬에게는 다말이라는 아름다운 누이동생이 있었는데 암논이 다말을 사랑하였다.",
-    "id": "2sa-13-1",
-    "level": "passage",
-    "links": [
-      {
-        "target": "H157",
-        "type": "word"
-      },
-      {
-        "locator": "13:1",
-        "target": "src-anderson-2001",
-        "type": "source"
-      },
-      {
-        "target": "concept-love-desire",
-        "type": "concept"
-      }
-    ],
-    "parentId": "book-2sa",
-    "range": "13:1",
-    "tags": [
-      "확실"
-    ],
-    "title": "사무엘하 13:1"
-  },
-  {
     "body": "사랑한다는 말이 행동을 정당화하지 못합니다. 나는 내 감정과 욕구를 사랑이라는 이름으로 포장하고 있지는 않습니까?",
     "id": "2sa-13-1-pa",
     "level": "pa_idea",
